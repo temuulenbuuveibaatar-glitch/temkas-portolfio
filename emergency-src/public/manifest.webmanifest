@@ -1,0 +1,11 @@
+{
+  "name": "Emergency Guide",
+  "short_name": "Emergency",
+  "description": "First-aid steps and emergency numbers. Works offline.",
+  "start_url": "/emergency/",
+  "scope": "/emergency/",
+  "display": "standalone",
+  "background_color": "#f7f7f4",
+  "theme_color": "#c4271b",
+  "icons": [{ "src": "/emergency/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

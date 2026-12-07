@@ -1,0 +1,3 @@
+{
+  "rewrites": [{ "source": "/emergency/:path*", "destination": "/emergency/index.html" }]
+}

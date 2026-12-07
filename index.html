@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Temuulen Buuveibaatar · Developer, sim pilot, hackathon builder</title>
-<meta name="description" content="Temuulen (Temka) Buuveibaatar builds websites and apps. 14,000 hours in Microsoft Flight Simulator, 11 hackathons, 27 podium finishes.">
+<meta name="description" content="Temuulen (Temka) Buuveibaatar, full-stack developer (TypeScript, JavaScript, Rust). 14,000 hours in Microsoft Flight Simulator, 11 hackathons, 27 podium finishes.">
 <meta property="og:title" content="Temuulen Buuveibaatar">
 <meta property="og:description" content="Websites, apps, 14,000 sim hours and 27 podium finishes.">
 <meta property="og:image" content="/assets/voidvoyagers.webp">
@@ -133,6 +133,7 @@ section.sec.panel{background:var(--panel)}
 /* work: stacking cabin cards */
 .cards{display:grid;gap:var(--s4)}
 .card{position:sticky;top:var(--s12);display:grid;background:var(--raise);border:1px solid var(--line);border-radius:24px;overflow:hidden;min-height:560px;transform-origin:50% 0;will-change:transform}
+.card::after{content:"";position:absolute;inset:0;background:#000;opacity:var(--dim,0);pointer-events:none}
 @media(min-width:960px){.card{grid-template-columns:5fr 7fr}}
 .card-body{display:flex;flex-direction:column;gap:var(--s3);padding:var(--s4)}
 @media(min-width:768px){.card-body{padding:var(--s6)}}
@@ -202,7 +203,8 @@ section.sec.panel{background:var(--panel)}
 .contact h2{font-size:clamp(64px,11vw,160px);text-transform:uppercase}
 .contact .lead{font-size:var(--t20);color:#d8d2c8;max-width:44ch;margin-top:var(--s3)}
 .freq{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:var(--s8)}
-@media(min-width:768px){.freq{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:768px){.freq{grid-template-columns:repeat(2,1fr)}.freq a:first-child{grid-column:1/-1}}
+@media(min-width:1200px){.freq{grid-template-columns:repeat(5,1fr)}.freq a:first-child{grid-column:auto}}
 .freq a{background:rgba(10,10,11,.82);padding:var(--s3);display:grid;gap:var(--s1);transition:background .3s}
 .freq a:hover{background:rgba(26,26,29,.95)}
 .freq .v{font-size:var(--t16);font-weight:500;word-break:break-word}
@@ -265,13 +267,14 @@ var T={
   about:{
     h:{en:"Two cockpits, one habit of mind.",cn:"两个驾驶舱，一种思维习惯。"},
     sub:{en:"A flight deck and a codebase ask for the same thing: understand every system before you touch the throttle.",cn:"驾驶舱和代码库要求的是同一件事：在推油门之前，先弄懂每一个系统。"},
-    p1:{en:"I'm Temuulen, Temka for short. I build full-stack web and mobile apps, front to back, while studying at Orkhon Empathy School. I split my time between Mongolia and China.",
-        cn:"我是特穆伦，大家叫我 Temka。我在鄂尔浑同理心学校读书，同时做全栈网页和移动应用，从前端到后端。常驻蒙古和中国两地。"},
+    p1:{en:"I'm Temuulen, Temka for short, a full-stack developer. I write TypeScript, JavaScript and Rust, and ship web and mobile apps front to back while studying at Orkhon Empathy School. I split my time between Mongolia and China.",
+        cn:"我是特穆伦，大家叫我 Temka，一名全栈开发者。我写 TypeScript、JavaScript 和 Rust，一边在鄂尔浑同理心学校读书，一边从前端到后端交付网页和移动应用。常驻蒙古和中国两地。"},
     p2:{en:"Flight simulation is how I learned to think: checklists, failure modes, and the cost of a sloppy approach. I bring the same standard to software, and to competitions, where I've stood on the podium 27 times.",
         cn:"模拟飞行教会了我怎么思考：检查单、故障模式，以及草率进近的代价。我把同样的标准带进软件开发，也带进比赛——到目前为止我站上过 27 次领奖台。"},
     specs:[
       [{en:"Callsign",cn:"呼号"},"Temka"],
-      [{en:"Builds",cn:"方向"},{en:"Web + mobile apps",cn:"网页 + 移动应用"}],
+      [{en:"Role",cn:"身份"},{en:"Full-stack developer",cn:"全栈开发者"}],
+      [{en:"Languages",cn:"语言"},"TypeScript · JavaScript · Rust"],
       [{en:"Stack",cn:"技术栈"},"React · Next.js · React Native · Node"],
       [{en:"Based",cn:"常驻"},{en:"Mongolia · China",cn:"蒙古 · 中国"}],
       [{en:"School",cn:"学校"},{en:"Orkhon Empathy School",cn:"鄂尔浑同理心学校"}]
@@ -297,11 +300,11 @@ var T={
        p:{en:"Crew health for astronauts. A one-minute self-check gives one verdict and one next step, and it keeps working with no signal.",
           cn:"给宇航员的健康自检。一分钟检查，给出一个结论和一个下一步，没有信号也能用。"},
        f:[{en:"Verdicts: Nominal, Watch, Act, Urgent",cn:"结论分级：正常、观察、处理、紧急"},{en:"7, 14 and 30-day trends",cn:"7 / 14 / 30 天趋势"},{en:"Offline first; reports sent only on your press",cn:"离线优先，只在你按下时发送报告"}]},
-      {n:"03",name:"Emergency Guide",url:"https://international-emergency-guide.vercel.app",host:"international-emergency-guide.vercel.app",img:"",
-       badge:{en:"Relaunched 2026",cn:"2026 重新上线"},
-       p:{en:"An international emergency guide: step-by-step first-aid protocols, country emergency numbers and a hospital finder, in seven languages, with offline support.",
-          cn:"国际急救指南：分步骤急救流程、各国紧急电话和医院查找，支持七种语言并可离线使用。"},
-       f:[{en:"Step-by-step emergency protocols",cn:"分步骤应急流程"},{en:"Country emergency numbers",cn:"各国紧急电话"},{en:"Seven languages, works offline",cn:"七种语言，可离线使用"}]}
+      {n:"03",name:"Emergency Guide",url:"/emergency/",host:"/emergency",img:"",
+       badge:{en:"Rebuilt 2026 · React + TypeScript",cn:"2026 重建 · React + TypeScript"},
+       p:{en:"First aid for the worst minute of someone's day. Ten bystander protocols written to the 2025 AHA and ERC guidelines, emergency numbers for 22 countries, and a CPR coach that keeps 110 compressions a minute. English, Mongolian and Chinese.",
+          cn:"为最糟糕的那一分钟准备的急救指南。十个旁观者急救流程，依据 2025 年 AHA 和 ERC 指南编写；覆盖 22 个国家的紧急电话；CPR 教练按每分钟 110 次的节奏引导按压。支持英语、蒙古语和中文。"},
+       f:[{en:"One tap to the right number, guessed from where you are",cn:"一键拨打当地号码，自动判断所在国家"},{en:"CPR coach keeps the screen awake",cn:"CPR 教练，按压时屏幕保持常亮"},{en:"Works offline, under 100 KB, no tracking",cn:"离线可用，不到 100 KB，无追踪"}]}
     ],
     visit:{en:"Open site",cn:"打开网站"}
   },
@@ -334,7 +337,7 @@ var T={
       {k:{en:"Safety",cn:"安全"},h:{en:"First Aid Certified",cn:"急救认证"},p:{en:"Trained in first aid, the same knowledge behind the Emergency Guide.",cn:"接受过急救培训，这也是急救指南背后的知识。"},f:{en:"Certificate",cn:"证书"}},
       {k:{en:"Education",cn:"教育"},h:{en:"Orkhon Empathy School",cn:"鄂尔浑同理心学校"},p:{en:"Student developer, building real products alongside coursework.",cn:"学生开发者，一边上课一边做真实产品。"},f:{en:"Current",cn:"在读"}}
     ],
-    chips:["React","Next.js","TypeScript","React Native","Expo","Node","Supabase","Tailwind","Python","SQL","WebGL"]
+    chips:["TypeScript","JavaScript","Rust","React","Next.js","React Native","Expo","Node","Supabase","Tailwind","Python","SQL","WebGL"]
   },
   contact:{
     h:{en:"Open comms",cn:"保持联络"},
@@ -342,6 +345,7 @@ var T={
     links:[
       {k:{en:"Email",cn:"邮箱"},v:"temuulenbuuveibaatar@gmail.com",href:"mailto:temuulenbuuveibaatar@gmail.com"},
       {k:"Instagram",v:"@youtuber_temka",href:"https://www.instagram.com/youtuber_temka/"},
+      {k:"LinkedIn",v:"Temuulen Buuveibaatar",href:"https://www.linkedin.com/in/temuulen-buuveibaatar-119119362/"},
       {k:"GitHub",v:"temuulenbuuveibaatar-glitch",href:"https://github.com/temuulenbuuveibaatar-glitch"},
       {k:{en:"Phone",cn:"电话"},v:"+976 9929 1221",href:"tel:+97699291221"}
     ],
@@ -561,20 +565,23 @@ function initGL(){
   ['r','t','ph','m','o'].forEach(function(k){U[k]=gl.getUniformLocation(prog,k)});
   glOK=true; resizeGL();
 }
+var fq=1, fAcc=0, fN=0, fPrev=0;
 function resizeGL(){
   if(!glOK)return;
-  var q=Math.min(devicePixelRatio||1,1.5)*(innerWidth>1600?.6:.75);
+  var q=Math.min(devicePixelRatio||1,1.5)*(innerWidth>1600?.6:.75)*fq;
   cv.width=Math.round(innerWidth*q);cv.height=Math.round(innerHeight*q);
   gl.viewport(0,0,cv.width,cv.height);
 }
 
 /* ---------------- hero choreography ---------------- */
-var slotBox=null, el={};
+var slotBox=null, el={}, lastHP=-1, cardIO=null, lastSky=null;
 function measure(){
   el.stage=document.getElementById('stage');el.slot=document.getElementById('slot');el.frame=document.getElementById('frame');
   el.blind=document.getElementById('blind');el.hA=document.getElementById('hA');el.hB=document.getElementById('hB');
   el.intro=document.getElementById('intro');el.hint=document.getElementById('hint');el.hero=document.getElementById('top');el.contact=document.getElementById('contact');
   el.cards=document.querySelectorAll('.card');el.horizon=document.getElementById('horizon');el.bank=document.getElementById('bankg');el.deck=document.getElementById('deck');
+  lastHP=-1; cardK=[];
+  if(!reduce&&'IntersectionObserver' in window&&el.cards.length){if(cardIO)cardIO.disconnect();cardIO=new IntersectionObserver(function(e){cardsOn=e[0].isIntersecting},{rootMargin:'20% 0px'});cardIO.observe(document.getElementById('work'))}
   if(!el.slot)return;
   // measure the slot with the halves at rest
   var ta=el.hA.style.transform, tb=el.hB.style.transform; el.hA.style.transform=el.hB.style.transform='';
@@ -600,8 +607,7 @@ function applyHero(p){
   var W=innerWidth,H=innerHeight;
   var x=slotBox.x*(1-open), y=slotBox.y*(1-open), w=slotBox.w+(W-slotBox.w)*open, h=slotBox.h+(H-slotBox.h)*open;
   var rad=(slotBox.w*.5)*(1-open);
-  var inHero=el.hero.getBoundingClientRect().bottom>0;
-  if(inHero){
+  {
     var clip='inset('+y.toFixed(1)+'px '+(W-x-w).toFixed(1)+'px '+(H-y-h).toFixed(1)+'px '+x.toFixed(1)+'px round '+rad.toFixed(1)+'px)';
     cv.style.clipPath=open>=.999?'none':clip; cv.style.webkitClipPath=cv.style.clipPath;
   }
@@ -620,24 +626,20 @@ function applyHero(p){
   el.intro.style.pointerEvents=io_>.5?'auto':'none';
   phase=reduce?1:ss(.42,.8,p);
 }
-function applyContact(){
-  if(!el.contact)return false;
-  var r=el.contact.getBoundingClientRect();
-  if(r.top<innerHeight&&r.bottom>0){cv.style.clipPath='none';cv.style.webkitClipPath='none';phase=1;return true}
-  return false;
+var cardsOn=false, cardK=[];
+function readCards(){ // all reads first, then writes: no layout thrash
+  var tops=[]; for(var i=1;i<el.cards.length;i++)tops.push(el.cards[i].getBoundingClientRect().top); return tops;
 }
-function applyCards(){
-  if(reduce||!el.cards)return;
-  for(var i=0;i<el.cards.length-1;i++){
-    var nx=el.cards[i+1].getBoundingClientRect(), top=96;
-    var k=clamp(1-(nx.top-top)/(innerHeight*.8),0,1);
+function applyCards(tops){
+  for(var i=0;i<tops.length;i++){
+    var k=Math.round(clamp(1-(tops[i]-96)/(innerHeight*.8),0,1)*500)/500;
+    if(k===cardK[i])continue; cardK[i]=k;
     el.cards[i].style.transform='scale('+(1-k*.06)+')';
-    el.cards[i].style.filter='brightness('+(1-k*.45)+')';
+    el.cards[i].style.setProperty('--dim',(k*.45).toFixed(3));
   }
 }
-function applyADI(){
-  if(!el.horizon)return;
-  var r=el.deck.getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight)return;
+function applyADI(r){
+  if(!el.horizon||!r||r.bottom<0||r.top>innerHeight)return;
   var bank=clamp(-sm.x*30+bankV,-45,45), pitch=clamp(-sm.y*14,-18,18);
   el.horizon.setAttribute('transform','rotate('+bank+' 200 200) translate(0 '+(pitch*4)+')');
   el.bank.setAttribute('transform','rotate('+bank+' 200 200)');
@@ -652,12 +654,19 @@ function frame(now){
   heroP+= (heroTarget-heroP)*(reduce?1:.12);
   sm.x+=(mouse.x-sm.x)*.06; sm.y+=(mouse.y-sm.y)*.06;
   var y=scrollY; vel=y-lastY; lastY=y; bankV+=((clamp(vel*.6,-25,25))-bankV)*.08;
-  applyHero(heroP);
-  var heroVisible=el.hero&&el.hero.getBoundingClientRect().bottom>0;
-  var contactVisible=applyContact();
+  // reads first
+  var heroVisible=!!el.hero&&el.hero.getBoundingClientRect().bottom>0;
+  var cr=el.contact&&el.contact.getBoundingClientRect(), contactVisible=!!cr&&cr.top<innerHeight&&cr.bottom>0;
+  var tops=cardsOn?readCards():null, dr=el.deck&&el.deck.getBoundingClientRect();
+  // then writes, only when something changed
+  if(heroVisible&&Math.abs(heroP-lastHP)>1e-4){applyHero(heroP);lastHP=heroP}
+  if(contactVisible){if(cv.style.clipPath!=='none')cv.style.clipPath=cv.style.webkitClipPath='none';phase=1}
   skyVisible=heroVisible||contactVisible;
-  cv.style.visibility=skyVisible?'visible':'hidden';
-  applyCards(); applyADI();
+  if(skyVisible!==lastSky){cv.style.visibility=skyVisible?'visible':'hidden';lastSky=skyVisible}
+  if(tops)applyCards(tops); applyADI(dr);
+  // ponytail: only ever steps resolution down (to 40%); a device that recovers keeps the lower scale until reload
+  if(glOK&&skyVisible&&fPrev){fAcc+=now-fPrev;if(++fN===60){if(fAcc/60>22&&fq>.45){fq*=.8;resizeGL()}fAcc=fN=0}}
+  fPrev=skyVisible?now:0;
   if(glOK&&skyVisible){
     gl.uniform2f(U.r,cv.width,cv.height);
     gl.uniform1f(U.t,reduce?8.:(now-t0)/1000);
