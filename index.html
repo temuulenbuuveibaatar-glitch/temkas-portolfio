@@ -78,11 +78,13 @@ img,svg{display:block;max-width:100%}
 .pass .lab{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#6B6F78}
 .pass .val{font-weight:700;font-size:15px}
 .pass .tag{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.12em;background:var(--paperInk);color:var(--amber);padding:5px 10px;border-radius:6px}
-.route{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px}
-.route b{display:block;font-size:clamp(44px,7vw,86px);font-weight:900;font-stretch:70%;line-height:.85;letter-spacing:-.02em}
+.route{display:grid;grid-template-columns:auto 1fr auto 1fr auto;align-items:center;gap:clamp(8px,1.6vw,16px)}
+.route b{display:block;font-size:clamp(32px,5.4vw,72px);font-weight:900;font-stretch:70%;line-height:.85;letter-spacing:-.02em}
 .route .path{position:relative;height:2px;background:repeating-linear-gradient(90deg,#14161A 0 8px,transparent 8px 14px)}
-.route .path svg{position:absolute;left:0;top:50%;width:26px;height:26px;transform:translate(-50%,-50%) rotate(90deg);animation:fly 5s var(--ease) infinite}
-@keyframes fly{0%{left:0;opacity:0}12%{opacity:1}88%{opacity:1}100%{left:100%;opacity:0}}
+.route .path svg{position:absolute;left:0;top:50%;width:26px;height:26px;transform:translate(-50%,-50%) rotate(90deg);animation:fly 8s var(--ease) infinite}
+@keyframes fly{0%{left:0;opacity:0}6%{opacity:1}44%{opacity:1}50%,100%{left:100%;opacity:0}}
+.route .path.next svg{animation-name:fly2}
+@keyframes fly2{0%,50%{left:0;opacity:0}56%{opacity:1}94%{opacity:1}100%{left:100%;opacity:0}}
 .pass .name{font-size:clamp(22px,3vw,36px);font-weight:850;font-stretch:80%;line-height:.95;text-transform:uppercase}
 .big{display:flex;align-items:end;gap:14px;border-top:1px solid rgba(20,22,26,.14);padding-top:14px}
 .big b{font-size:clamp(56px,9vw,112px);font-weight:900;font-stretch:62%;line-height:.8;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
@@ -256,7 +258,7 @@ var PLANE='<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6 37 28 58 3
 /* ================= content (EN / 中文): all real ================= */
 var T={
   nav:[["about",{en:"About",cn:"关于"}],["work",{en:"Work",cn:"作品"}],["podium",{en:"Podium",cn:"奖项"}],["deck",{en:"Flight deck",cn:"驾驶舱"}],["contact",{en:"Contact",cn:"联系"}]],
-  pass:{title:{en:"Boarding pass",cn:"登机牌"},pax:{en:"Passenger",cn:"旅客"},from:{en:"Ulaanbaatar",cn:"乌兰巴托"},to:{en:"Beijing",cn:"北京"},
+  pass:{title:{en:"Boarding pass",cn:"登机牌"},pax:{en:"Passenger",cn:"旅客"},from:{en:"Ulaanbaatar",cn:"乌兰巴托"},to:{en:"Beijing",cn:"北京"},next:{en:"Berlin",cn:"柏林"},
     role:{en:"Full-stack developer",cn:"全栈开发者"},flight:{en:"Flight",cn:"航班"},seat:{en:"Seat",cn:"座位"},cls:{en:"Class",cn:"舱位"},board:{en:"Boarding",cn:"登机时间"},
     clsv:{en:"TS · JS · Rust",cn:"TS · JS · Rust"},hours:{en:"Hours logged in Microsoft Flight Simulator",cn:"在微软模拟飞行中累计的小时数"},
     go:{en:"Take off",cn:"起飞"},skip:{en:"Skip to contact",cn:"直接联系"},hint:{en:"Scroll to take off",cn:"向下滚动起飞"}},
@@ -275,7 +277,7 @@ var T={
        f:[{en:"Verdicts: Nominal, Watch, Act, Urgent",cn:"结论分级：正常、观察、处理、紧急"},{en:"7, 14 and 30-day trends",cn:"7 / 14 / 30 天趋势"},{en:"Offline first; reports sent only on your press",cn:"离线优先，只在你按下时发送报告"}]},
       {name:"Emergency Guide",url:GUIDE,host:GUIDE.replace("https://",""),img:"assets/emergency.webp",
        badge:{en:"Rebuilt 2026 · React + TypeScript",cn:"2026 重建 · React + TypeScript"},
-       p:{en:"First aid for the worst minute of someone's day. 29 protocols checked against current AHA, ERC and IFRC guidance, emergency numbers for 22 countries, verified hospitals, eight languages. No accounts, works offline.",cn:"为最糟糕的那一分钟准备的急救指南。29 个急救流程，按 AHA、ERC 和 IFRC 现行指南核对；覆盖 22 个国家的紧急电话、经核实的医院、八种语言。无需账号，离线可用。"},
+       p:{en:"First aid for the worst minute of someone's day. 35 protocols checked against current AHA, ERC and IFRC guidance, emergency numbers for 22 countries, 20 medicines, verified hospitals, eight languages. No accounts, works offline.",cn:"为最糟糕的那一分钟准备的急救指南。35 个急救流程，按 AHA、ERC 和 IFRC 现行指南核对；覆盖 22 个国家的紧急电话、20 种药物、经核实的医院、八种语言。无需账号，离线可用。"},
        f:[{en:"One tap to the right number, guessed from where you are",cn:"一键拨打当地号码，自动判断所在国家"},{en:"Nearest emergency room, with your location kept on the device",cn:"查找最近的急诊室，位置只留在你的设备上"},{en:"Installable, offline, no tracking",cn:"可安装、离线可用、无追踪"}]}
     ]},
   podium:{h:{en:"Arrivals: 27 podiums",cn:"到达：27 次领奖台"},cols:[{en:"Event",cn:"赛事"},{en:"Where / when",cn:"地点 / 时间"},{en:"Result",cn:"成绩"},{en:"Medals",cn:"奖牌"}],
@@ -317,14 +319,14 @@ function barcode(txt,w,h){var x=0,s="",seed=0;for(var k=0;k<txt.length;k++)seed=
 function render(){
   var P=T.pass,w=T.work,p=T.podium,d=T.deck,c=T.creds,k=T.contact,h="";
   /* hero */
-  h+='<section class="hero" id="top"><div><div class="pass" id="pass" role="img" aria-label="Boarding pass: Temuulen Buuveibaatar, full-stack developer, Ulaanbaatar to Beijing, 14,000 hours logged">'+
+  h+='<section class="hero" id="top"><div><div class="pass" id="pass" role="img" aria-label="Boarding pass: Temuulen Buuveibaatar, full-stack developer, Ulaanbaatar to Beijing to Berlin, 14,000 hours logged">'+
     '<div class="main"><div class="row"><span class="lab">'+esc(tr(P.title))+'</span><span class="tag">TEMKA AIR</span></div>'+
-    '<div class="route"><div><b>UBN</b><span class="lab">'+esc(tr(P.from))+'</span></div><div class="path">'+PLANE+'</div><div style="text-align:right"><b>PEK</b><span class="lab">'+esc(tr(P.to))+'</span></div></div>'+
+    '<div class="route"><div><b>UBN</b><span class="lab">'+esc(tr(P.from))+'</span></div><div class="path">'+PLANE+'</div><div style="text-align:center"><b>PEK</b><span class="lab">'+esc(tr(P.to))+'</span></div><div class="path next">'+PLANE+'</div><div style="text-align:right"><b>BER</b><span class="lab">'+esc(tr(P.next))+'</span></div></div>'+
     '<div><span class="lab">'+esc(tr(P.pax))+'</span><div class="name">Buuveibaatar / Temuulen</div><div class="val" style="font-weight:500;color:#4A4E57">'+esc(tr(P.role))+'</div></div>'+
     '<div class="grid4"><div><span class="lab">'+esc(tr(P.flight))+'</span><div class="val mono">TB 14K</div></div><div><span class="lab">'+esc(tr(P.seat))+'</span><div class="val mono">01A</div></div><div><span class="lab">'+esc(tr(P.cls))+'</span><div class="val">'+esc(tr(P.clsv))+'</div></div><div><span class="lab">'+esc(tr(P.board))+'</span><div class="val mono" id="boardT">--:--</div></div></div>'+
     '<div class="big"><b>14,000</b><span>'+esc(tr(P.hours))+'</span></div></div>'+
     '<div class="stub"><span class="lab">'+esc(tr(P.pax))+'</span><div class="name val">TEMUULEN B.</div><div class="row"><div><span class="lab">'+esc(tr(P.flight))+'</span><div class="val mono">TB 14K</div></div><div><span class="lab">'+esc(tr(P.seat))+'</span><div class="val mono">01A</div></div></div>'+
-    '<div class="row"><span class="lab">UBN</span><span class="lab">PEK</span></div>'+barcode("TEMUULEN BUUVEIBAATAR",160,46)+'</div></div>'+
+    '<div class="row"><span class="lab">UBN</span><span class="lab">PEK</span><span class="lab">BER</span></div>'+barcode("TEMUULEN BUUVEIBAATAR",160,46)+'</div></div>'+
     '<div class="cta"><a class="btn amber" href="#about">'+esc(tr(P.go))+DOWN+'</a><a class="btn" href="#contact">'+esc(tr(P.skip))+'</a></div></div>'+
     '<div class="hint label"><i></i>'+esc(tr(P.hint))+'</div></section>';
   /* takeoff roll: EN splits on spaces, 中文 on | */
