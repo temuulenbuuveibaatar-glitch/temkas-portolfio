@@ -7,7 +7,9 @@
 <meta name="description" content="Temuulen (Temka) Buuveibaatar, full-stack developer: TypeScript, JavaScript, Rust. 14,000 hours in Microsoft Flight Simulator, 11 hackathons, 27 podium finishes.">
 <meta property="og:title" content="Temuulen Buuveibaatar · Full-stack developer">
 <meta property="og:description" content="Board the flight: websites, apps, 14,000 sim hours and 27 podium finishes.">
-<meta property="og:image" content="/assets/voidvoyagers.webp">
+<meta property="og:image" content="https://temkas-portolfio.vercel.app/assets/voidvoyagers.webp">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#05070B">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2305070B'/%3E%3Cpath d='M32 12 36 30 54 38v5l-18-4-1 11 6 4v4l-9-2-9 2v-4l6-4-1-11-18 4v-5l18-8z' fill='%23FFB020'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -39,7 +41,7 @@ img,svg{display:block;max-width:100%}
 
 /* ---------- top bar ---------- */
 .top{position:fixed;inset:0 0 auto;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px var(--pad)}
-.top::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(5,7,11,.7),transparent);pointer-events:none;z-index:-1}
+.top::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(5,7,11,.78),rgba(5,7,11,.2));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent);pointer-events:none;z-index:-1}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px;letter-spacing:.02em}
 .brand svg{width:26px;height:26px}
 .top nav{display:flex;gap:2px;background:rgba(242,238,230,.06);border:1px solid var(--line);border-radius:99px;padding:4px}
@@ -50,7 +52,9 @@ img,svg{display:block;max-width:100%}
 .lang{display:flex;border:1px solid var(--line);border-radius:99px;padding:3px}
 .lang button{font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;color:var(--mut)}
 .lang button.on{background:var(--amber);color:var(--ink)}
-@media (max-width:900px){.top nav{display:none}}
+.menu{display:none;width:40px;height:34px;border:1px solid var(--line);border-radius:99px;align-items:center;justify-content:center}
+.menu svg{width:18px;height:18px}
+@media (max-width:900px){.menu{display:inline-flex}.top nav{display:none;position:fixed;top:62px;left:var(--pad);right:var(--pad);flex-direction:column;gap:2px;border-radius:20px;padding:8px;background:rgba(5,7,11,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}.top nav.open{display:flex}.top nav a{font-size:17px;padding:12px 16px;color:var(--fg)}}
 @media (max-width:420px){#clock{display:none}}
 
 /* ---------- flight HUD (simulated readout of this page's flight) ---------- */
@@ -61,7 +65,7 @@ img,svg{display:block;max-width:100%}
 .hud .phase{font-size:12px;letter-spacing:.2em;padding:4px 8px;border:1px solid rgba(60,255,140,.5);border-radius:4px}
 .callout{position:fixed;left:50%;top:84px;transform:translate(-50%,-10px);z-index:30;font-family:var(--mono);font-weight:600;letter-spacing:.2em;font-size:13px;color:var(--amber);border:1px solid rgba(255,176,32,.5);background:rgba(5,7,11,.6);padding:6px 14px;border-radius:99px;opacity:0;transition:opacity .4s,transform .4s var(--ease);pointer-events:none;white-space:nowrap}
 .callout.show{opacity:1;transform:translate(-50%,0)}
-@media (max-width:600px){.hud{gap:12px}.hud .v{font-size:15px}.hud .hide-s{display:none}}
+@media (max-width:900px){.hud{display:none}}
 
 /* ---------- hero: boarding pass ---------- */
 .hero{min-height:100svh;display:grid;place-items:center;padding:96px var(--pad) 90px;position:relative}
@@ -120,7 +124,7 @@ img,svg{display:block;max-width:100%}
 /* ---------- section shell ---------- */
 .sec{padding:clamp(90px,14vh,160px) var(--pad) 0}
 .sh{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:clamp(26px,4vw,52px)}
-.sh h2{font-size:clamp(50px,9vw,164px);text-shadow:0 6px 50px rgba(0,0,0,.5)}
+.sh h2{font-size:clamp(50px,9vw,164px);filter:drop-shadow(0 6px 24px rgba(0,0,0,.45))}
 .sh p{max-width:36ch;color:#C9CED6}
 .mask{display:block;overflow:hidden;padding-bottom:.04em}
 .mask>span{display:block;transform:translateY(104%);transition:transform 1.1s var(--ease)}
@@ -154,10 +158,10 @@ img,svg{display:block;max-width:100%}
 .feats li{display:flex;gap:12px;border-top:1px solid var(--line);padding-top:8px;font-size:15px}
 .feats b{font-family:var(--mono);color:var(--mut);font-weight:400;font-size:11px;padding-top:4px}
 .card .go{margin-top:auto;align-self:start}
-.shot{overflow:hidden;background:#000}
-.shot img{width:100%;height:100%;object-fit:cover;object-position:top;transform:scale(1.06);transition:transform 1.4s var(--ease)}
-.card:hover .shot img{transform:scale(1)}
-@media (max-width:900px){.card{grid-template-columns:1fr;position:relative;top:auto;min-height:0;animation:none}.shot{aspect-ratio:16/10;order:-1}}
+.shot{display:grid;place-items:center;padding:clamp(16px,2.4vw,34px);background:#06080C;min-width:0}
+.shot img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:14px;border:1px solid var(--line);transition:transform 1.4s var(--ease)}
+.card:hover .shot img{transform:scale(1.02)}
+@media (max-width:900px){.card{grid-template-columns:1fr;position:relative;top:auto;min-height:0;animation:none}.shot{order:-1}}
 
 /* ---------- podium: split-flap arrivals board ---------- */
 .board{padding:clamp(16px,2vw,26px);overflow-x:auto}
@@ -177,6 +181,7 @@ tr.in .dot,.tally .dot{transform:none}
 .tally div{display:flex;align-items:center;gap:8px}
 .tally b{font-size:28px;font-weight:850;font-stretch:70%}
 .note{color:var(--mut);padding:16px 12px 4px;font-size:15px}
+@media (max-width:640px){.board{overflow:visible}.board table{min-width:0}.board thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.board tbody{display:grid;gap:8px}.board tr{display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:center;background:#0D1017;border-radius:12px;padding:14px}.board td{display:block;background:none;padding:0;border-radius:0!important}.board td:first-child,.board td:last-child{grid-column:1/-1}.board td:nth-child(2) .flap{color:var(--mut)}.flap{font-size:12px}.discs{justify-content:flex-start;margin-left:0;max-width:none}.note{padding:14px 2px 2px}}
 
 /* ---------- flight deck ---------- */
 .deck{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(22px,4vw,60px);align-items:center;padding:clamp(22px,3vw,44px)}
@@ -208,8 +213,10 @@ tr.in .dot,.tally .dot{transform:none}
 @keyframes marq{to{transform:translateX(-100%)}}
 
 /* ---------- contact: landing at dawn ---------- */
-.contact{min-height:100svh;padding:clamp(120px,18vh,200px) var(--pad) 90px;display:flex;flex-direction:column;justify-content:end}
-.contact h2{font-size:clamp(60px,12vw,230px);text-shadow:0 6px 60px rgba(0,0,0,.45)}
+.contact{min-height:100svh;padding:clamp(120px,18vh,200px) var(--pad) 90px;display:flex;flex-direction:column;justify-content:end;position:relative;isolation:isolate}
+.contact::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 30%,rgba(5,7,11,.62) 70%);pointer-events:none}
+.contact .lead,.mailbig,.links,.foot{text-shadow:0 2px 18px rgba(5,7,11,.7)}
+.contact h2{font-size:clamp(60px,12vw,230px);filter:drop-shadow(0 6px 24px rgba(0,0,0,.45))}
 .contact .lead{font-size:clamp(18px,1.6vw,24px);max-width:36ch;margin-top:18px}
 .mailbig{display:inline-block;font-size:clamp(22px,3.6vw,60px);font-weight:850;font-stretch:75%;margin-top:28px;background:linear-gradient(var(--amber),var(--amber)) 0 100%/0 .08em no-repeat;transition:background-size .6s var(--ease);word-break:break-all;align-self:start}
 .mailbig:hover{background-size:100% .08em}
@@ -219,7 +226,8 @@ tr.in .dot,.tally .dot{transform:none}
 .links .v{font-weight:600;display:flex;align-items:center;gap:8px}
 .links .v svg{width:14px;height:14px}
 @media (max-width:860px){.links{grid-template-columns:1fr 1fr;column-gap:20px}}
-.foot{display:flex;justify-content:space-between;gap:16px;margin-top:42px;font-size:13px;color:var(--mut);flex-wrap:wrap}
+.foot{display:flex;justify-content:space-between;gap:16px;margin-top:42px;font-size:13px;color:#B8BEC8;flex-wrap:wrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -235,7 +243,7 @@ tr.in .dot,.tally .dot{transform:none}
 <header class="top">
   <a class="brand" href="#top" aria-label="Temuulen Buuveibaatar, back to top"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6 37 28 58 37v6l-21-4-1 13 7 5v4l-11-2-11 2v-4l7-5-1-13-21 4v-6l21-9z" fill="#FFB020"/></svg>TEMKA</a>
   <nav id="nav" aria-label="Sections"></nav>
-  <div class="right"><span class="label" id="clock"></span><div class="lang" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="cn">中文</button></div></div>
+  <div class="right"><span class="label" id="clock"></span><button class="menu" id="menuBtn" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 6h14M3 14h14"/></svg></button><div class="lang" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="cn">中文</button></div></div>
 </header>
 <div class="hud" aria-hidden="true">
   <div class="cell"><span class="k">PHASE</span><span class="phase" id="hPhase">TAXI</span></div>
@@ -278,7 +286,7 @@ var T={
       {name:"Emergency Guide",url:GUIDE,host:GUIDE.replace("https://",""),img:"assets/emergency.webp",
        badge:{en:"Rebuilt 2026 · React + TypeScript",cn:"2026 重建 · React + TypeScript"},
        p:{en:"First aid for the worst minute of someone's day. 35 protocols checked against current AHA, ERC and IFRC guidance, emergency numbers for 22 countries, 36 medicines, verified hospitals, eight languages. No accounts, works offline.",cn:"为最糟糕的那一分钟准备的急救指南。35 个急救流程，按 AHA、ERC 和 IFRC 现行指南核对；覆盖 22 个国家的紧急电话、36 种药物、经核实的医院、八种语言。无需账号，离线可用。"},
-       f:[{en:"One tap to the right number, guessed from where you are",cn:"一键拨打当地号码，自动判断所在国家"},{en:"Nearest emergency room, with your location kept on the device",cn:"查找最近的急诊室，位置只留在你的设备上"},{en:"Installable, offline, no tracking",cn:"可安装、离线可用、无追踪"}]}
+       f:[{en:"One tap to the right number, matched to where you are",cn:"一键拨打当地号码，自动判断所在国家"},{en:"Nearest emergency room, with your location kept on the device",cn:"查找最近的急诊室，位置只留在你的设备上"},{en:"Installable, offline, no tracking",cn:"可安装、离线可用、无追踪"}]}
     ]},
   podium:{h:{en:"Arrivals: 27 podiums",cn:"到达：27 次领奖台"},cols:[{en:"Event",cn:"赛事"},{en:"Where / when",cn:"地点 / 时间"},{en:"Result",cn:"成绩"},{en:"Medals",cn:"奖牌"}],
     rows:[
@@ -288,13 +296,13 @@ var T={
       [{en:"STEMCO Olympiad",cn:"STEMCO 奥赛"},{en:"2024",cn:"2024"},{en:"7 gold 6 silver 3 bronze",cn:"7 金 6 银 3 铜"},"gggggggssssssbbb"],
       [{en:"German Math Olympiad",cn:"德国数学奥赛"},{en:"2024",cn:"2024"},{en:"Bronze",cn:"铜牌"},"b"],
       [{en:"Provincial CS Olympiad",cn:"省级信息学奥赛"},{en:"Computer science",cn:"信息学"},{en:"Silver",cn:"银牌"},"s"],
-      [{en:"National Football Champ.",cn:"全国足球锦标赛"},{en:"Team sport",cn:"团体项目"},{en:"2 silver",cn:"2 银"},"ss"]
+      [{en:"National Football Championship",cn:"全国足球锦标赛"},{en:"Team sport",cn:"团体项目"},{en:"2 silver",cn:"2 银"},"ss"]
     ],
-    tally:[["g",{en:"gold",cn:"金"}],["s",{en:"silver",cn:"银"}],["b",{en:"bronze",cn:"铜"}],["p",{en:"placing",cn:"名次"}]],
+    tally:[["g",{en:"gold",cn:"金"}],["s",{en:"silver",cn:"银"}],["b",{en:"bronze",cn:"铜"}],["p",{en:"hackathon placing",cn:"黑客松名次"}]],
     note:{en:"11 hackathons entered in total, including the Orkhon Hackathon and four NASA Space Apps challenges.",cn:"共参加 11 场黑客松，其中包括鄂尔浑黑客松和 4 次 NASA Space Apps 挑战赛。"}},
   deck:{h:{en:"Flight deck",cn:"驾驶舱"},p:{en:"Up from 10,000 to 14,000 hours in Microsoft Flight Simulator. Full procedures, real routes, every approach flown by hand when it counts. The attitude indicator is live: it shows this page's pitch as you scroll, and banks with your pointer.",cn:"在微软模拟飞行里，从 10,000 小时飞到了 14,000 小时。完整程序、真实航线，关键时刻每次进近都手动飞。这个姿态仪是实时的：随着你滚动显示本页的俯仰，并跟随鼠标倾斜。"},
     specs:[[{en:"Simulator",cn:"模拟器"},"Microsoft Flight Simulator"],[{en:"Logged",cn:"累计"},{en:"14,000+ hours",cn:"14,000+ 小时"}],[{en:"Previous log",cn:"上次记录"},{en:"10,000 hours",cn:"10,000 小时"}]]},
-  creds:{h:{en:"Licences",cn:"资质"},items:[
+  creds:{h:{en:"Licenses",cn:"资质"},stack:{en:"Stack",cn:"技术栈"},items:[
       [{en:"Harvard · HarvardX",cn:"哈佛 · HarvardX"},{en:"CS50: Web & App Development",cn:"CS50：网页与应用开发"},{en:"C, Python, SQL and JavaScript, the long way, finished with a full project.",cn:"C、Python、SQL 和 JavaScript，扎扎实实学完，并以完整项目结业。"},{en:"Certificate",cn:"证书"}],
       [{en:"Safety",cn:"安全"},{en:"First Aid Certified",cn:"急救认证"},{en:"Trained in first aid, the same knowledge behind the Emergency Guide.",cn:"接受过急救培训，这也是急救指南背后的知识。"},{en:"Certificate",cn:"证书"}],
       [{en:"Education",cn:"教育"},{en:"Orkhon Empathy School",cn:"鄂尔浑同理心学校"},{en:"Student developer, building real products alongside coursework.",cn:"学生开发者，一边上课一边做真实产品。"},{en:"Current",cn:"在读"}]],
@@ -304,7 +312,7 @@ var T={
     links:[["LinkedIn","Temuulen Buuveibaatar","https://www.linkedin.com/in/temuulen-buuveibaatar-119119362/"],["GitHub","temuulenbuuveibaatar-glitch","https://github.com/temuulenbuuveibaatar-glitch"],["Instagram","@youtuber_temka","https://www.instagram.com/youtuber_temka/"],[{en:"Phone",cn:"电话"},"+976 9929 1221","tel:+97699291221"]],
     foot:{en:"Mongolia · China",cn:"蒙古 · 中国"}},
   phase:{TAXI:{en:"TAXI",cn:"滑行"},TAKEOFF:{en:"TAKEOFF",cn:"起飞"},CLIMB:{en:"CLIMB",cn:"爬升"},CRUISE:{en:"CRUISE",cn:"巡航"},APPROACH:{en:"APPROACH",cn:"进近"},LANDED:{en:"LANDED",cn:"落地"}},
-  calls:{k80:{en:"80 KNOTS",cn:"80 节"},v1:{en:"V1",cn:"V1"},rot:{en:"ROTATE",cn:"抬轮"},pos:{en:"POSITIVE RATE · GEAR UP",cn:"正上升率 · 收起落架"},ret:{en:"RETARD",cn:"收油门"}}
+  calls:{k80:{en:"80 KNOTS",cn:"80 节"},v1:{en:"V1",cn:"V1"},rot:{en:"ROTATE",cn:"抬轮"},pos:{en:"POSITIVE RATE · GEAR UP",cn:"正上升率 · 收起落架"},ret:{en:"TOUCHDOWN",cn:"接地"}}
 };
 
 var lang=(function(){try{return localStorage.getItem("temka:lang")||"en"}catch(e){return "en"}})();
@@ -349,7 +357,7 @@ function render(){
     '<div class="specs rise">'+d.specs.map(function(s){return '<div class="spec"><span class="k">'+esc(tr(s[0]))+'</span><span>'+esc(tr(s[1]))+'</span></div>'}).join("")+'</div></div><div class="adi" aria-hidden="true">'+adi()+'</div></div></section>';
   /* creds */
   h+='<section class="sec" id="creds">'+sh(tr(c.h),"")+'<div class="creds">'+c.items.map(function(x,i){return '<div class="cred panel rise" style="--d:'+(i*90)+'ms"><span class="label">'+esc(tr(x[0]))+'</span><h4>'+esc(tr(x[1]))+'</h4><p>'+esc(tr(x[2]))+'</p><span class="label">'+esc(tr(x[3]))+'</span></div>'}).join("")+'</div></section>'+
-    '<div class="marq" role="img" aria-label="Stack: '+c.chips.join(", ")+'"><div class="mt" aria-hidden="true">'+c.chips.map(function(x){return '<span>'+esc(x)+'</span>'}).join("")+'</div><div class="mt" aria-hidden="true">'+c.chips.map(function(x){return '<span>'+esc(x)+'</span>'}).join("")+'</div></div>';
+    '<p class="sr">'+esc(tr(c.stack))+': '+esc(c.chips.join(", "))+'</p><div class="marq" aria-hidden="true"><div class="mt">'+c.chips.map(function(x){return '<span>'+esc(x)+'</span>'}).join("")+'</div><div class="mt">'+c.chips.map(function(x){return '<span>'+esc(x)+'</span>'}).join("")+'</div></div>';
   /* contact */
   h+='<section class="contact" id="contact"><span class="label">PEK · '+esc(tr(T.nav[4][1]))+'</span><h2 class="disp"><span class="mask"><span>'+esc(tr(k.h))+'</span></span></h2><p class="lead">'+esc(tr(k.lead))+'</p>'+
     '<a class="mailbig" href="mailto:'+k.mail+'">'+k.mail+'</a><div class="links">'+k.links.map(function(l){var ext=l[2].indexOf("http")===0;return '<a href="'+l[2]+'"'+(ext?' target="_blank" rel="noopener"':'')+'><span class="label">'+esc(tr(l[0]))+'</span><span class="v">'+esc(l[1])+(ext?OUT:"")+'</span></a>'}).join("")+'</div>'+
@@ -358,7 +366,7 @@ function render(){
   document.getElementById("main").innerHTML=h;
   document.getElementById("nav").innerHTML=T.nav.map(function(n){return '<a href="#'+n[0]+'" data-sec="'+n[0]+'">'+esc(tr(n[1]))+'</a>'}).join("");
   [].forEach.call(document.querySelectorAll(".lang button"),function(b){var on=b.dataset.lang===lang;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
-  document.body.classList.toggle("cn",lang==="cn");document.documentElement.lang=lang==="cn"?"zh":"en";
+  document.body.classList.toggle("cn",lang==="cn");document.documentElement.lang=lang==="cn"?"zh-Hans":"en";document.title="Temuulen Buuveibaatar · "+tr(T.pass.role);document.getElementById("menuBtn").setAttribute("aria-label",lang==="cn"?"菜单":"Menu");
   buildOdo();observe();measure();tickClock();ball=null;
 }
 
@@ -513,6 +521,12 @@ var rzT;addEventListener("resize",function(){clearTimeout(rzT);rzT=setTimeout(fu
 if(document.fonts)document.fonts.ready.then(function(){measure();rollMeasure()});
 addEventListener("load",function(){measure();rollMeasure()});
 
+var nav=document.getElementById("nav"),mb=document.getElementById("menuBtn");
+function setMenu(o){nav.classList.toggle("open",o);mb.setAttribute("aria-expanded",o)}
+mb.addEventListener("click",function(){setMenu(!nav.classList.contains("open"))});
+nav.addEventListener("click",function(e){if(e.target.closest("a"))setMenu(false)});
+addEventListener("keydown",function(e){if(e.key==="Escape"&&nav.classList.contains("open")){setMenu(false);mb.focus()}});
+document.addEventListener("pointerdown",function(e){if(nav.classList.contains("open")&&!e.target.closest("#nav,#menuBtn"))setMenu(false)});
 document.querySelector(".lang").addEventListener("click",function(e){var b=e.target.closest("button");if(!b||b.dataset.lang===lang)return;lang=b.dataset.lang;try{localStorage.setItem("temka:lang",lang)}catch(x){}last={};render();rollMeasure()});
 
 size();mkVig();render();rollMeasure();
