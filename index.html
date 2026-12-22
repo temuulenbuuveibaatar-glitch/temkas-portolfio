@@ -163,6 +163,22 @@ img,svg{display:block;max-width:100%}
 .card:hover .shot img{transform:scale(1.02)}
 @media (max-width:900px){.card{grid-template-columns:1fr;position:relative;top:auto;min-height:0;animation:none}.shot{order:-1}}
 
+/* ---------- work: everything else, one row each ---------- */
+.card .go{display:flex;gap:10px;flex-wrap:wrap}
+.more{padding:clamp(18px,2.6vw,38px)}
+.more h3{font-size:clamp(34px,4.6vw,72px);margin-bottom:clamp(14px,2vw,26px)}
+.log{list-style:none}
+.log li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:6px clamp(14px,2vw,30px);align-items:center;border-top:1px solid var(--line);padding:16px 0}
+.log h4{font-size:clamp(21px,1.9vw,30px);font-weight:850;font-stretch:78%;line-height:1.05}
+.log p{color:#C9CED6;font-size:15px;max-width:62ch;margin-top:4px}
+.log .to{display:flex;gap:8px;flex-wrap:wrap}
+.log .to a,.gh a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:99px;font-size:14px;font-weight:600;transition:border-color .3s,color .3s}
+.log .to a:hover,.gh a:hover{border-color:var(--amber);color:var(--amber)}
+.log .to svg,.gh svg{width:13px;height:13px}
+.gh{display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:20px}
+.gh .label{margin-right:6px}
+@media (max-width:700px){.log li{grid-template-columns:minmax(0,1fr)}}
+
 /* ---------- podium: split-flap arrivals board ---------- */
 .board{padding:clamp(16px,2vw,26px);overflow-x:auto}
 .board table{width:100%;border-collapse:separate;border-spacing:0 6px;min-width:720px}
@@ -258,7 +274,7 @@ tr.in .dot,.tally .dot{transform:none}
 (function(){
 "use strict";
 var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-var GUIDE="https://international-emergency-guide.vercel.app";
+var GUIDE="https://international-emergency-guide.vercel.app",GH="https://github.com/";
 var OUT='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg>';
 var DOWN='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"/></svg>';
 var PLANE='<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6 37 28 58 37v6l-21-4-1 13 7 5v4l-11-2-11 2v-4l7-5-1-13-21 4v-6l21-9z" fill="#14161A"/></svg>';
@@ -273,21 +289,36 @@ var T={
   roll:{en:"I build things that *take *off. Websites and apps, front to back, in TypeScript, JavaScript and Rust. *14,000 hours in the sim taught me checklists, failure modes and the cost of a sloppy approach. I bring the same standard to *every *release.",
         cn:"我做能*起飞的东西。|用 TypeScript、JavaScript 和 Rust，|从前端到后端做网站和应用。|模拟飞行里的 *14,000 小时|教会了我检查单、故障模式，|以及草率进近的代价。|我把同样的标准|带进*每一次发布。"},
   nums:[[14000,"h",{en:"Flight sim time",cn:"模拟飞行时长"}],[11,"",{en:"Hackathons",cn:"黑客松"}],[4,"",{en:"NASA Space Apps",cn:"NASA Space Apps"}],[27,"",{en:"Podium finishes",cn:"领奖台次数"}]],
-  work:{h:{en:"Shipped & flying",cn:"已上线"},sub:{en:"Three products, each one a real URL you can open right now.",cn:"三个产品，每个都是现在就能打开的真实网址。"},visit:{en:"Open site",cn:"打开网站"},
+  work:{h:{en:"Shipped & flying",cn:"已上线"},sub:{en:"Three products, each one a real URL you can open right now.",cn:"三个产品，每个都是现在就能打开的真实网址。"},visit:{en:"Open site",cn:"打开网站"},code:{en:"Code",cn:"源代码"},
     items:[
-      {name:"Aspire",url:"https://aspire-mn.vercel.app",host:"aspire-mn.vercel.app",img:"assets/aspire.webp",
+      {name:"Aspire",url:"https://aspire-mn.vercel.app",host:"aspire-mn.vercel.app",code:"temuulenbuuveibaatar-glitch/aspire",img:"assets/aspire.webp",
        badge:{en:"3rd place · Orkhon Hackathon",cn:"第三名 · 鄂尔浑黑客松"},
        p:{en:"A voice assistant for city life. Ask about live buses, weather, traffic and street cameras, and hear the answer in Mongolian, Chinese, English, Russian or German.",cn:"城市生活语音助手。问实时公交、天气、路况和街头摄像头，用蒙古语、中文、英语、俄语或德语听到回答。"},
        f:[{en:"Live bus departures and when to leave",cn:"实时公交发车与出发提醒"},{en:"Five languages, switchable mid-sentence",cn:"五种语言，可随时切换"},{en:"Tasks run only after you confirm",cn:"所有操作都需你确认后才执行"}]},
-      {name:"Void Voyagers",url:"https://voidvoyagers.earth",host:"voidvoyagers.earth",img:"assets/voidvoyagers.webp",
+      {name:"Void Voyagers",url:"https://voidvoyagers.earth",host:"voidvoyagers.earth",code:"Ulugbek-netizen/void-voyagers",img:"assets/voidvoyagers.webp",
        badge:{en:"NASA Space Apps 2026",cn:"NASA Space Apps 2026"},
        p:{en:"Crew health for astronauts. A one-minute self-check gives one verdict and one next step, and it keeps working with no signal.",cn:"给宇航员的健康自检。一分钟检查，给出一个结论和一个下一步，没有信号也能用。"},
        f:[{en:"Verdicts: Nominal, Watch, Act, Urgent",cn:"结论分级：正常、观察、处理、紧急"},{en:"7, 14 and 30-day trends",cn:"7 / 14 / 30 天趋势"},{en:"Offline first; reports sent only on your press",cn:"离线优先，只在你按下时发送报告"}]},
-      {name:"Emergency Guide",url:GUIDE,host:GUIDE.replace("https://",""),img:"assets/emergency.webp",
+      {name:"Emergency Guide",url:GUIDE,host:GUIDE.replace("https://",""),code:"temuulenbuuveibaatar-glitch/International-emergency-guide",img:"assets/emergency.webp",
        badge:{en:"Rebuilt 2026 · React + TypeScript",cn:"2026 重建 · React + TypeScript"},
        p:{en:"First aid for the worst minute of someone's day. 35 protocols checked against current AHA, ERC and IFRC guidance, emergency numbers for 22 countries, 36 medicines, verified hospitals, eight languages. No accounts, works offline.",cn:"为最糟糕的那一分钟准备的急救指南。35 个急救流程，按 AHA、ERC 和 IFRC 现行指南核对；覆盖 22 个国家的紧急电话、36 种药物、经核实的医院、八种语言。无需账号，离线可用。"},
        f:[{en:"One tap to the right number, matched to where you are",cn:"一键拨打当地号码，自动判断所在国家"},{en:"Nearest emergency room, with your location kept on the device",cn:"查找最近的急诊室，位置只留在你的设备上"},{en:"Installable, offline, no tracking",cn:"可安装、离线可用、无追踪"}]}
-    ]},
+    ],
+    more:{h:{en:"More projects",cn:"更多项目"},on:{en:"On GitHub",cn:"GitHub 账号"},accounts:["temuulenbuuveibaatar-glitch","Ulugbek-netizen","Temka0618"],
+      /* [year, name, what it is, live url or "", public repo or ""] */
+      rows:[
+        ["2026",{en:"UniPath",cn:"UniPath"},{en:"College counselling for students applying abroad: university search, deadlines, scholarships and tools for counsellors.",cn:"面向留学申请学生的升学辅导平台：大学搜索、截止日期、奖学金，以及给辅导老师用的工具。"},"https://unipath.cc",""],
+        ["2026",{en:"EPOCH 2027",cn:"EPOCH 2027"},{en:"Site and sign-up system for an under-18 hackathon in Erdenet and online, in English and Mongolian.",cn:"额尔登特线下加线上的 18 岁以下黑客松的网站与报名系统，支持英语和蒙古语。"},"https://zes-protocol.vercel.app",""],
+        ["2026",{en:"Sonnenblume",cn:"Sonnenblume"},{en:"Team project for NASA Space Apps 2026. Astronauts log daily measurements and get a clear status and next steps, with a status engine written in Rust.",cn:"NASA Space Apps 2026 团队项目。宇航员记录每日测量，得到清楚的状态和下一步建议，状态引擎用 Rust 编写。"},"https://aegis-crew-health.vercel.app","temuulenbuuveibaatar-glitch/sonnenblume"],
+        ["2026",{en:"ARES-VII",cn:"ARES-VII"},{en:"The Sonnenblume team's larger space-health system: wearable data, radiation protection and a voice assistant.",cn:"Sonnenblume 团队的大型太空健康系统：可穿戴设备数据、辐射防护和语音助手。"},"https://ares-vii-spaceflight-os.vercel.app","temuulenbuuveibaatar-glitch/ares-vii-spaceflight-os"],
+        ["2026",{en:"JARVIS Sphere",cn:"JARVIS Sphere"},{en:"A personal assistant that runs on your own computer, with a particle sphere you turn and zoom with your hands.",cn:"在自己电脑上运行的个人助手，可以用双手旋转和缩放粒子球。"},"","temuulenbuuveibaatar-glitch/jarvis-sphere"],
+        ["2026",{en:"Counselling",cn:"Counselling"},{en:"A platform for students and their counsellors, built with Next.js and Supabase.",cn:"连接学生和辅导老师的平台，使用 Next.js 和 Supabase 构建。"},"","Ulugbek-netizen/Counselling"],
+        ["2026",{en:"Uchral's portfolio",cn:"Uchral 的作品集"},{en:"A personal site for a student.",cn:"学生个人网站。"},"https://uchrals-portfolio.vercel.app","temuulenbuuveibaatar-glitch/uchrals-portfolio"],
+        ["2026",{en:"Enkhjin's portfolio",cn:"Enkhjin 的作品集"},{en:"A personal site for a student.",cn:"学生个人网站。"},"","temuulenbuuveibaatar-glitch/kzuks-portfolio-"],
+        ["2025",{en:"Emergency Guide, first version",cn:"急救指南（第一版）"},{en:"Where the Emergency Guide started, before the 2026 rebuild.",cn:"急救指南的起点，2026 年重建之前的版本。"},"","Temka0618/international-emergency-guide"],
+        ["2025",{en:"Travel Mongolia",cn:"Travel Mongolia"},{en:"A travel guide website: destinations, culture and trip planning.",cn:"蒙古旅游指南网站：目的地、文化和行程规划。"},"https://temka0618.github.io/Travel/","Temka0618/Travel"],
+        ["2025",{en:"Red Cross Youth Club",cn:"红十字青年社团"},{en:"Website for the Orkhon Empathy School club: activities and a sign-up form.",cn:"Orkhon Empathy School 社团网站：活动介绍和报名表。"},"https://temka0618.github.io/oesredcrossclub/","Temka0618/oesredcrossclub"]
+      ]}},
   podium:{h:{en:"Arrivals: 27 podiums",cn:"到达：27 次领奖台"},cols:[{en:"Event",cn:"赛事"},{en:"Where / when",cn:"地点 / 时间"},{en:"Result",cn:"成绩"},{en:"Medals",cn:"奖牌"}],
     rows:[
       [{en:"Robot Challenge",cn:"机器人挑战赛"},{en:"Beijing 2026",cn:"北京 2026"},{en:"2 silver 2 bronze",cn:"2 银 2 铜"},"ssbb"],
@@ -345,7 +376,10 @@ function render(){
   h+='<section class="sec" id="work">'+sh(tr(w.h),tr(w.sub))+'<div class="stack">'+w.items.map(function(it,i){
     return '<article class="card" style="--i:'+i+'"><div class="body"><div class="tagrow"><span class="label">0'+(i+1)+' / 0'+w.items.length+'</span><span class="badge">'+esc(tr(it.badge))+'</span></div>'+
       '<h3 class="disp">'+esc(it.name)+'</h3><span class="label host">'+esc(it.host)+'</span><p>'+esc(tr(it.p))+'</p><ul class="feats">'+it.f.map(function(f,j){return '<li><b>0'+(j+1)+'</b>'+esc(tr(f))+'</li>'}).join("")+'</ul>'+
-      '<a class="btn go" href="'+it.url+'" target="_blank" rel="noopener">'+esc(tr(w.visit))+OUT+'</a></div><div class="shot"><img src="'+it.img+'" alt="'+esc(it.name)+' home page" loading="lazy" decoding="async" width="1600" height="1000"></div></article>'}).join("")+'</div></section>';
+      '<div class="go"><a class="btn" href="'+it.url+'" target="_blank" rel="noopener">'+esc(tr(w.visit))+OUT+'</a><a class="btn" href="'+GH+it.code+'" target="_blank" rel="noopener" aria-label="'+esc(it.name+": "+tr(w.code))+'">'+esc(tr(w.code))+OUT+'</a></div></div><div class="shot"><img src="'+it.img+'" alt="'+esc(it.name)+' home page" loading="lazy" decoding="async" width="1600" height="1000"></div></article>'}).join("")+'</div>'+
+    '<div class="more panel"><h3 class="disp">'+esc(tr(w.more.h))+'</h3><ul class="log">'+w.more.rows.map(function(x){var n=tr(x[1]),a=function(u,t){return u?'<a href="'+u+'" target="_blank" rel="noopener" aria-label="'+esc(n+": "+tr(t))+'">'+esc(tr(t))+OUT+'</a>':""};
+      return '<li class="rise"><span class="label">'+x[0]+'</span><div><h4>'+esc(n)+'</h4><p>'+esc(tr(x[2]))+'</p></div><div class="to">'+a(x[3],w.visit)+a(x[4]&&GH+x[4],w.code)+'</div></li>'}).join("")+'</ul>'+
+    '<div class="gh"><span class="label">'+esc(tr(w.more.on))+'</span>'+w.more.accounts.map(function(u){return '<a href="'+GH+u+'" target="_blank" rel="noopener">'+u+OUT+'</a>'}).join("")+'</div></div></section>';
   /* podium */
   var cnt={g:0,s:0,b:0,p:0};p.rows.forEach(function(r){r[3].split("").forEach(function(x){cnt[x]++})});
   h+='<section class="sec" id="podium">'+sh(tr(p.h),"",'<div class="tally rise">'+p.tally.map(function(t){return '<div><span class="dot '+t[0]+'"></span><b>'+cnt[t[0]]+'</b>'+esc(tr(t[1]))+'</div>'}).join("")+'</div>')+
